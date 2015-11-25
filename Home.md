@@ -29,7 +29,7 @@ S tímto základem lze vytvořit kalendář, který:
 lze nastavit pomocí dvou metod do kalendáře dny v týdnu a měsíce (tohle je rozebráno více dále v textu)
 - pokud má být kalendář vícejazyčný, stačí mu nastavit translátor (např. <a href="https://github.com/Kdyby/Translation">Kdyby\Translation</a>).
 Kalendář obsahuje <a href="https://github.com/blitzik/calendar/tree/master/locales">základní překlady</a> v NEONu pro CZ a SK. Ve stejné stylu lze vytvořit další.
-
+- je ajaxový, stačí využít <a href="https://addons.nette.org/vojtech-dobes/nette-ajax-js">addonu nette.ajax.js</a>
 
 <h2>Práce s kalendářem</h2>
 
@@ -103,10 +103,12 @@ protected function createComponentCalendar()
     new CalendarGenerator(new HorizontalCalendarCellFactory(Calendar::MONDAY))
   );
 
+  // zde pozor na klíče pole, dny v týdnu musí jít v tomto pořadí
   $cal->setWeekDaysLabels([
     'Neděle', 'Pondělí', 'Úterý', 'Středa', 'Čtvrtek', 'Pátek', 'Sobota'
   ]);
 
+  // zde pozor na klíče pole, měsíce musí jít v tomto pořadí
   $cal->setMonths([
     'Leden', 'Únor', 'Březen', 'Duben', 'Květen', 'Červen',
     'Červenec', 'Srpen', 'Září', 'Říjen', 'Listopad', 'Prosinec'
@@ -163,9 +165,9 @@ V NEON souborech je vždy klíč "anglický název":"přeložený název" např.
 
 Komponenta má základní šablonu a do této šablony se vkládají 4 bloky
 - **cal-top**(nepovinný): blok, který se vykresluje nad kalendářem
-- **cal-table-caption**(nepovinný): blok, který se vykresluje hned za otevírací značkou <table class="calendar">
-- **cal-th**(povinný): blok, ve kterém se nachází <th> značka s buňkou reprezentující název dne v týdnu
-- **cal-week-day**(povinný): blok, který obsahuje <td></td> s vlastní logikou vykreslení
+- **cal-table-caption**(nepovinný): blok, který se vykresluje hned za otevírací značkou &lt;table class="calendar">
+- **cal-th**(povinný): blok, ve kterém se nachází &lt;th> značka s buňkou reprezentující název dne v týdnu
+- **cal-week-day**(povinný): blok, který obsahuje &lt;td>&lt;/td> s vlastní logikou vykreslení
 
 V základu jsou tyto bloky již nadefinovány, ale lze vytvořit latte šablonu, která je nahradí, takže
 obsahem buňky může být cokoliv. (Kromě stylování lze například zobrazit jen dny v aktuálním měsící a dny z měsíce předchozího a následujícího apod.)
@@ -207,7 +209,6 @@ Proměnná *$cell* je objekt, který má metody:
 Metoda $cell->**getDay()** vrací objekt dne. Tento objekt obsahuje metody:
 
 - isCurrentDay() - zjistí, zda-li je aktuálním dnem
-- isFromCurrentDisplayedMonth() - zjistí, zda-li je den z aktuálně zobrazovaného měsíce
+- isFromCurrentlyDisplayedMonth() - zjistí, zda-li je den z aktuálně zobrazovaného měsíce
 - getYear(), getMonth(), getDay() - vrací číslo roku, měsíce a dne
 - getWeekDayNumber() - vrací číslo reprezentující číslo dne v týdnu (0 -> neděle, 1 -> pondělí, 2 -> úterý atd.)
-
