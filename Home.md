@@ -33,6 +33,7 @@ Kalendář obsahuje <a href="https://github.com/blitzik/calendar/tree/master/loc
 
 <h2>Práce s kalendářem</h2>
 
+<h3>Základ</h3>
 Vytvoření základní fungující komponenty je velice jednoduché.
 Tento kód vytvoří horizontální kalendář zobrazující aktuální měsíc a rok s šipkami pro posun měsíců.
 
@@ -43,6 +44,8 @@ protected function createComponentCalendar()
   
   // zkrátí názvy dnů v týdnu na 2 znaky
   $cal->truncateDaysLabelsTo(2);
+
+  return $cal;
 }
 ```
 Po troše stylování může vypadat například následovně <br>
@@ -60,6 +63,8 @@ protected function createComponentCalendar()
   );
   
   $cal->truncateDaysLabelsTo(2);
+
+  return $cal;
 }
 ```
 
@@ -77,7 +82,132 @@ protected function createComponentCalendar()
   );
   
   $cal->truncateDaysLabelsTo(2);
+
+  return $cal;
 }
 ```
 
 <img src="http://alestichava.cz/calendar/calendar-anyday.png" width="150">
+
+
+<h3>Překlady</h3>
+
+Pokud budeme potřebovat kalendář česky, začínající pondělím a víme, že další jazyky zatím přidávat nebudeme,
+tak se obejdeme bez translátoru a překlad nastavíme takto
+
+```php
+protected function createComponentCalendar()
+{
+  $cal = new Calendar();
+  $cal->setCalendarGenerator(
+    new CalendarGenerator(new HorizontalCalendarCellFactory(Calendar::MONDAY))
+  );
+
+  $cal->setWeekDaysLabels([
+    'Neděle', 'Pondělí', 'Úterý', 'Středa', 'Čtvrtek', 'Pátek', 'Sobota'
+  ]);
+
+  $cal->setMonths([
+    'Leden', 'Únor', 'Březen', 'Duben', 'Květen', 'Červen',
+    'Červenec', 'Srpen', 'Září', 'Říjen', 'Listopad', 'Prosinec'
+  ]);
+  
+  $cal->truncateDaysLabelsTo(2);
+
+  return $cal;
+}
+```
+
+<img src="http://alestichava.cz/calendar/calendar-cz.png" width="150">
+
+Nebo využijeme translátor. Pokud použijete <a href="https://github.com/Kdyby/Translation">Kdyby\Translation</a>, tak
+si ho nastavte podle dokumentace(kterou si určitě projděte), co je u rozšíření a pak pokračujte dále.
+
+Vytvořte ve složce **app** ve Vašem projektu složku **lang**. Z komponenty ze složky **locales** nakopírujte všechny neon soubory do nově vytvořené složky **lang**.
+
+Presenter může vypadat následovně
+```php
+class YourAwesomePresenter extends Nette\Application\UI\Presenter
+{
+  /**
+   * @var Translator
+   * @inject
+   */
+  public $translator;
+
+  /** @persistent */
+  public $locale;
+  
+  protected function createComponentCalendar()
+  {
+    $cal = new Calendar();
+    $cal->setCalendarGenerator(
+        new CalendarGenerator(new HorizontalCalendarCellFactory(Calendar::MONDAY))
+    );
+
+    $cal->truncateDaysLabelsTo(2);
+
+    $cal->setTranslator($this->translator->domain('calendar'));
+
+    return $cal;
+  }
+}
+```
+
+Tady se vrátím k onomu překladu pomocí metod *setWeekDaysLabels* a *setMonths*. Pokud si nastavíte překlady těmito metodami, zároveň změníte "klíče" podle kterých se překládá. Pokud používáte translátor, nepoužívejte tyto metody a naopak. (Ledaže byste chtěli změnit klíče podle kterých se překládá v NEON souborech)
+
+V NEON souborech je vždy klíč "anglický název":"přeložený název" např. sunday:neděle; Pokud změníte hodnotu pole v Calendar komponentě (např. $weekDays[0] je sunday), tak bude i překladač hledat překlad podle tohoto nového názvu.
+
+
+<h3>Práce s templaty</h3>
+
+Komponenta má základní šablonu a do této šablony se vkládají 4 bloky
+- **cal-top**(nepovinný): blok, který se vykresluje nad kalendářem
+- **cal-table-caption**(nepovinný): blok, který se vykresluje hned za otevírací značkou <table class="calendar">
+- **cal-th**(povinný): blok, ve kterém se nachází <th> značka s buňkou reprezentující název dne v týdnu
+- **cal-week-day**(povinný): blok, který obsahuje <td></td> s vlastní logikou vykreslení
+
+V základu jsou tyto bloky již nadefinovány, ale lze vytvořit latte šablonu, která je nahradí, takže
+obsahem buňky může být cokoliv. (Kromě stylování lze například zobrazit jen dny v aktuálním měsící a dny z měsíce předchozího a následujícího apod.)
+
+```php
+protected function createComponentCalendar()
+{
+  $cal = new Calendar();
+  $cal->setCalendarGenerator(
+    new CalendarGenerator(new HorizontalCalendarCellFactory(Calendar::MONDAY))
+  );
+  
+  $cal->truncateDaysLabelsTo(2);
+
+  // Vycházejte z calendarBlocks.latte souboru, který je v základu komponenty
+  $cal->setCalendarBlocksTemplate(__DIR . '/path/to/new/template/with/blocks.latte');
+
+  return $cal;
+}
+```
+
+<h4>Proměnné šablony</h4>
+
+Na proměnné mrkněte do render metody komponenty a na použití si projděte šablony. Těch proměnných je málo a šablony jsou velice jednnoduché, takže by s pochopením neměl být problém.
+
+Ve zkratce:
+- $month a $year, oba integery
+- $calendarControls (pole odpovídající $calendarControls v tříde komponenty, mrkněte na obsah toho pole)
+- $monthName (obsahuje název měsíce, pokud jsou použity překlady, tato proměnná automaticky obsahuje překlad)
+
+A jedna proměnná, která se používá v blocích **cal-th** a **cal-week-day** => proměnná **$cell**
+Proměnná *$cell* je objekt, který má metody:
+
+- getYear() a getMonth() - vracejí hodnoty aktuálně zobrazovaného měsíce a roku
+- isForLabel() - říká, jestli je buňka určena pro popisku (dne v týdnu)
+- getLabel() - vrací popisku, pokud nějakou má, jinak NULL
+- **getDay()** - metoda vrací den (metoda vrací pokaždé stejný objekt, i když je volána vícekrát)
+
+Metoda $cell->**getDay()** vrací objekt dne. Tento objekt obsahuje metody:
+
+- isCurrentDay() - zjistí, zda-li je aktuálním dnem
+- isFromCurrentDisplayedMonth() - zjistí, zda-li je den z aktuálně zobrazovaného měsíce
+- getYear(), getMonth(), getDay() - vrací číslo roku, měsíce a dne
+- getWeekDayNumber() - vrací číslo reprezentující číslo dne v týdnu (0 -> neděle, 1 -> pondělí, 2 -> úterý atd.)
+
