@@ -203,6 +203,33 @@ protected function createComponentCalendar()
 }
 ```
 
+<h4>Základní šablona obsahuje tyto CSS třídy</h4>
+
+<ul>
+    <li><b>calendar-control</b> - div s touto třídou obaluje celou komponentu
+    <ul>
+        <li><b>calendar</b> - tabulka s touto třídou pro samotný kalendář
+        <ul>
+            <li><b>cal-controls</b> - caption tabulky který obsahuje navigační prvky
+            <ul>
+                <li><b>cal-prev-month</b> - odkaz (tag a)</li>
+                <li><b>cal-next-month</b> - odkaz (tag a)</li>
+                <li><b>cal-month-label</b> - *span* s měsícem a rokem</li>
+            </ul>
+            </li>
+
+            <li><b>currentDay</b> - třída pro aktuální den</li>
+            <li><b>prev-month-day</b> - třída pro dny předcházejícího měsíce</li>
+            <li><b>next-month-day</b> - třída pro dny následujícího měsíce</li>
+        </ul>
+        </li>
+    </ul>
+</ul>
+
+
+Tím, že můžete vyměnit šablonu s bloky, si můžete nadefinovat vlastní CSS třídy.
+
+
 <h4>Proměnné šablony</h4>
 
 Na proměnné mrkněte do render metody komponenty a na použití si projděte šablony. Těch proměnných je málo a šablony jsou velice jednnoduché, takže by s pochopením neměl být problém.
@@ -308,6 +335,44 @@ Metoda $cell->**getDay()** vrací objekt dne. Tento objekt obsahuje metody:
 </tr>
 
 </table>
+
+
+<h3>Příklady se šablonami</h3>
+
+V základu jsou kromě dní aktuálně zobrazovaného měsíce zobrazeny i dny z předcházejícího a nadcházejícího měsíce.
+Pokud chceme, aby kalendář zobrazoval pouze dny aktuálně zobrazovaného měsíce, dosáhneme toho následovně:
+
+Zkopírujte si někam soubor <a href="https://github.com/blitzik/calendar/blob/master/calendarBlocks.latte">calendarBlocks.latte</a> a třeba ho i přejmenujte.
+
+Tento soubor připojíme do komponenty
+```php
+protected function createComponentCalendar()
+{
+  $cal = new Calendar();
+
+  $cal->truncateDaysLabelsTo(2);
+
+  $comp->setCalendarBlocksTemplate(__DIR__ . '/path/to/your/blocksTemplate.latte');
+
+  return $cal;
+}
+```
+
+a v této šabloně se zaměříme na blok **cal-week-day**
+
+```latte
+{define cal-week-day}
+    {var $day = $cell->getDay()}
+    <td n:class="($day->isCurrent()) ? currentDay, ($day->getMonth() < $month) ? prev-month-day, ($day->getMonth() > $month) ? next-month-day">
+        
+        {* lze tu dělat víceméně cokoliv. Objekt Dne lze rozšířit o vlastní logiku a tu poté zde používat *}
+        {if $day->isFromCurrentlyDisplayedMonth()}
+            {$day}
+        {/if}
+    </td>
+{/define}
+```
+
 
 <h2>Pokročilejší práce</h2>
 
