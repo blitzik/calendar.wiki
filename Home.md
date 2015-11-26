@@ -163,11 +163,25 @@ V NEON souborech je vždy klíč "anglický název":"přeložený název" např.
 
 <h3>Práce s templaty</h3>
 
-Komponenta má základní šablonu a do této šablony se vkládají 4 bloky
-- **cal-top**(nepovinný): blok, který se vykresluje nad kalendářem
-- **cal-table-caption**(nepovinný): blok, který se vykresluje hned za otevírací značkou &lt;table class="calendar">
-- **cal-th**(povinný): blok, ve kterém se nachází &lt;th> značka s buňkou reprezentující název dne v týdnu
-- **cal-week-day**(povinný): blok, který obsahuje &lt;td>&lt;/td> s vlastní logikou vykreslení
+Komponenta má základní šablonu a do této šablony se vkládají 4 bloky:
+<table>
+<tr><th>název bloku</th><th>typ</th><th>popis</th></tr>
+<tr><td>cal-top</td>
+<td>nepovinný</td>
+<td>blok, který se vykresluje nad kalendářem</td></tr>
+
+<tr><td>cal-table-caption</td>
+<td>nepovinný</td>
+<td>blok, který se vykresluje hned za otevírací značkou &lt;table class="calendar"></td></tr>
+
+<tr><td>cal-th</td>
+<td>povinný</td>
+<td>blok, ve kterém se nachází &lt;th> značka s buňkou reprezentující název dne v týdnu</td></tr>
+
+<tr><td>cal-week-day</td>
+<td>povinný</td>
+<td>blok, který obsahuje &lt;td>&lt;/td> s vlastní logikou vykreslení</td></tr>
+</table>
 
 V základu jsou tyto bloky již nadefinovány, ale lze vytvořit latte šablonu, která je nahradí, takže
 obsahem buňky může být cokoliv. (Kromě stylování lze například zobrazit jen dny v aktuálním měsící a dny z měsíce předchozího a následujícího apod.)
@@ -194,17 +208,68 @@ protected function createComponentCalendar()
 Na proměnné mrkněte do render metody komponenty a na použití si projděte šablony. Těch proměnných je málo a šablony jsou velice jednnoduché, takže by s pochopením neměl být problém.
 
 Ve zkratce:
-- $month a $year, oba integery
-- $calendarControls (pole odpovídající <a href="https://github.com/blitzik/calendar/blob/master/Calendar.php#L30">$calendarControls</a> v tříde komponenty, mrkněte na obsah toho pole)
-- $monthName (obsahuje název měsíce, pokud jsou použity překlady, tato proměnná automaticky obsahuje překlad)
+
+<table>
+
+<tr><th>proměnná</th><th>typ</th><th>popis</th></tr>
+
+<tr><td>$month</td>
+<td>int</td>
+<td>číslo aktuálně zobrazovaného měsíce</td></tr>
+
+<tr><td>$year</td>
+<td>int</td>
+<td>číslo aktuálně zobrazovaného roku</td></tr>
+
+<tr><td><a href="https://github.com/blitzik/calendar/blob/master/Calendar.php#L30">$calendarControls</a></td>
+<td>array</td>
+<td>pole odpovídající poli v tříde komponenty, mrkněte na obsah toho pole</td></tr>
+
+<tr><td>$monthName</td>
+<td>string</td>
+<td>obsahuje název měsíce, pokud jsou použity překlady, tato proměnná automaticky obsahuje překlad</td></tr>
+
+</table>
+
 
 A jedna proměnná, která se používá v blocích **cal-th** a **cal-week-day** => proměnná **$cell**
+
 Proměnná *$cell* je objekt, který má metody:
 
-- getYear() a getMonth() - vracejí hodnoty aktuálně zobrazovaného měsíce a roku
-- isForLabel() - říká, jestli je buňka určena pro popisku (dne v týdnu)
-- getLabel() - vrací popisku, pokud nějakou má, jinak NULL
-- **getDay()** - metoda vrací den (metoda vrací pokaždé stejný objekt, i když je volána vícekrát)
+<table>
+
+<tr><th>metoda</th>
+<th>vrací</th>
+<th>popis</th>
+</tr>
+
+<tr><td>getYear()</td>
+<td>int</td>
+<td>číslo aktuálně zobrazovaného roku (může se lišit od roku, který má objekt blitzik\Calendar\IDay)</td>
+</tr>
+
+<tr><td>getMonth()</td>
+<td>int</td>
+<td>číslo aktuálně zobrazovného měsíce (může se lišit od měsíce, který má objekt blitzik\Calendar\IDay)</td>
+</tr>
+
+<tr><td>isForLabel()</td>
+<td>bool</td>
+<td>říká, jestli je buňka určena pro popisku</td>
+</tr>
+
+<tr><td>getLabel()</td>
+<td>string|null</td>
+<td>vrací popisku, pokud nějakou má, jinak NULL</td>
+</tr>
+
+<tr><td>getDay()</td>
+<td>blitzik\Calendar\IDay</td>
+<td>metoda vrací den (metoda vrací pokaždé stejný objekt, i když je volána vícekrát)</td>
+</tr>
+
+</table>
+
 
 Metoda $cell->**getDay()** vrací objekt dne. Tento objekt obsahuje metody:
 
