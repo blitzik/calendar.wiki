@@ -195,7 +195,7 @@ Na proměnné mrkněte do render metody komponenty a na použití si projděte �
 
 Ve zkratce:
 - $month a $year, oba integery
-- $calendarControls (pole odpovídající $calendarControls v tříde komponenty, mrkněte na obsah toho pole)
+- $calendarControls (pole odpovídající <a href="https://github.com/blitzik/calendar/blob/master/Calendar.php#L30">$calendarControls</a> v tříde komponenty, mrkněte na obsah toho pole)
 - $monthName (obsahuje název měsíce, pokud jsou použity překlady, tato proměnná automaticky obsahuje překlad)
 
 A jedna proměnná, která se používá v blocích **cal-th** a **cal-week-day** => proměnná **$cell**
