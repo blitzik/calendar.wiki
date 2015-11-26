@@ -273,7 +273,39 @@ Proměnná *$cell* je objekt, který má metody:
 
 Metoda $cell->**getDay()** vrací objekt dne. Tento objekt obsahuje metody:
 
-- isCurrentDay() - zjistí, zda-li je aktuálním dnem
-- isFromCurrentlyDisplayedMonth() - zjistí, zda-li je den z aktuálně zobrazovaného měsíce
-- getYear(), getMonth(), getDay() - vrací číslo roku, měsíce a dne
-- getWeekDayNumber() - vrací číslo reprezentující číslo dne v týdnu (0 -> neděle, 1 -> pondělí, 2 -> úterý atd.)
+<table>
+
+<tr><th>metoda</th><th>vrací</th><th>popis</th></tr>
+
+<tr><td>isCurrentDay()</td>
+<td>bool</td>
+<td>zjistí, zda-li je aktuálním dnem</td>
+</tr>
+
+<tr><td>isFromCurrentlyDisplayedMonth()</td>
+<td>bool</td>
+<td>zjistí, zda-li je dnem z aktuálně zobrazovaného měsíce</td>
+</tr>
+
+<tr><td>getYear()</td>
+<td>int</td>
+<td>vrací číslo roku (může být z předcházejícího nebo nadcházejícího roku než je aktuálně zobrazovaný rok)</td>
+</tr>
+
+<tr><td>getMonth()</td>
+<td>int</td>
+<td>vrací číslo měsíce (může být z předcházejícího nebo nadcházejícího měsíce než je aktuálně zobrazovaný měsíc)</td>
+</tr>
+
+<tr><td>getDay()</td>
+<td>int</td>
+<td>vrací číslo dne (den může být z předcházejícího nebo nadcházejícího měsíce než je aktuálně zobrazovaný měsíc.)</td>
+</tr>
+
+<tr><td>getWeekDayNumber()</td>
+<td>int (0 až 6)</td>
+<td>vrací číslo reprezentující číslo dne v týdnu (0 -> neděle, 1 -> pondělí, 2 -> úterý atd.)</td>
+</tr>
+
+</table>
+
