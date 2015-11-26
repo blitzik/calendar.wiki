@@ -184,7 +184,7 @@ Komponenta má základní šablonu a do této šablony se vkládají 4 bloky:
 </table>
 
 V základu jsou tyto bloky již nadefinovány, ale lze vytvořit latte šablonu, která je nahradí, takže
-obsahem buňky může být cokoliv. (Kromě stylování lze například zobrazit jen dny v aktuálním měsící a dny z měsíce předchozího a následujícího apod.)
+obsahem buňky může být cokoliv. (Vlastní stylování, lze například zobrazit jen dny v aktuálním měsící a dny z měsíce předchozího a následujícího nezobrazovat apod.)
 
 ```php
 protected function createComponentCalendar()
@@ -368,6 +368,8 @@ a v této šabloně se zaměříme na blok **cal-week-day**
         {* lze tu dělat víceméně cokoliv. Objekt Dne lze rozšířit o vlastní logiku a tu poté zde používat *}
         {if $day->isFromCurrentlyDisplayedMonth()}
             {$day}
+        {else}
+            &nbsp;
         {/if}
     </td>
 {/define}
