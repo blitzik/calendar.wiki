@@ -1,6 +1,6 @@
 # calendar
 
-Komponenta, která slouží k vykreslení kalendáře.
+Komponenta, která slouží k vykreslení kalendáře. <a href="http://calendardemo.alestichava.cz/">Demo kalendář</a>
 
 <h2>Jak to funguje</h2>
 
@@ -309,3 +309,20 @@ Metoda $cell->**getDay()** vrací objekt dne. Tento objekt obsahuje metody:
 
 </table>
 
+<h2>Pokročilejší práce</h2>
+
+Komponenta je rozdělena na 2 části:
+- generátor dat
+- samotná komponenta, která slouží pouze jako vykreslovač
+
+Generátor dat lze rozšířit o práci s databází, takže můžete dodatečně načítat například události, které poté přiřadíte ke konkrétnímu vygenerovanému dni (**blitzik\Calendar\Day**). Základní implementace objektu Dne je velice jednoduchá. Když si tento objekt podědíte, můžete mu přidat další funkčnost. Dále je nutné zajistit, aby tento vytvořený objekt byl generován objektem **blitzik\Calendar\Cell**. Opět podědíte a přetížíte metodu **createDay()**, která se stará o vytváření dne. 
+
+Aby nám generátor generoval naši nově vytvořenou buňku, podědíme ještě jednu z továren na buňky. Pokud chcete vytvářet horizontální kalendář, podědíte si **blitzik\Calendar\HorizontalCalendarCellFactory**, pokud chcete vertikální kalendář, tak si podědíte **blitzik\Calendar\VerticalCalendarCellFactory**. V této nové továrně přetížíte metodu **createCell($row, $col)** a vpodstatě do ní napíšete to samé, co už tam je, jen změníte třídu generované buňky.
+
+Poslední částí je úprava generátoru. Opět budeme dědit. Do generátoru si můžete vložit nějakou službu, která bude podle roku a měsíce načítat například události. Po vygenerování dat (nebo během, když si přetížíte metodu **generateCalendar($year, $month)** ) můžete ke každému dni přiřadit data vybraná z databáze.
+
+Tímto je vpodstatě hotová první část. Princip je jednoduchý. Máme prostě generátor, který vužívá továrnu na generování buněk a každá buňka generuje konkrétní den v měsíci.
+
+Nyní to v presenteru v továrně na komponentu stačí dát dohromady. Komponentě nastavíme ještě metodou **setCalendarBlocksTemplate()** vlastní šablonu s bloky (vycházíme ze základní šablony s bloky), kde bude vygenerovaný Den právě oním dnem, který jsme si definovali a bude tak obsahovat i veškerou další logiku, kterou jsme mu nadefinovali.
+
+Pokud zamýšlíte složitější věci s kalendářem, lze podědit i samotnou komponentu.
