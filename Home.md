@@ -375,6 +375,7 @@ a v této šabloně se zaměříme na blok **cal-week-day**
 {/define}
 ```
 
+<img src="http://alestichava.cz/calendar/calendar-only-curr-days.png" width="150">
 
 <h2>Pokročilejší práce</h2>
 
