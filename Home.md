@@ -163,16 +163,24 @@ V NEON souborech je vždy klíč "anglický název":"přeložený název" např.
 
 <h3>Práce s templaty</h3>
 
-Komponenta má základní šablonu a do této šablony se vkládají 4 bloky:
+Komponenta má základní šablonu a do této šablony se vkládá 8 bloků:
 <table>
 <tr><th>název bloku</th><th>typ</th><th>popis</th></tr>
 <tr><td>cal-top</td>
 <td>nepovinný</td>
 <td>blok, který se vykresluje nad kalendářem</td></tr>
 
-<tr><td>cal-table-caption</td>
+<tr><td>cal-table-top</td>
 <td>nepovinný</td>
 <td>blok, který se vykresluje hned za otevírací značkou &lt;table class="calendar"></td></tr>
+
+<tr><td>cal-month-selection</td>
+<td>povinný</td>
+<td>blok, do kterého se generuje seznam měsíců pro výběr</td></tr>
+
+<tr><td>cal-year-selection</td>
+<td>povinný</td>
+<td>blok, do kterého se generuje seznam let pro výběr</td></tr>
 
 <tr><td>cal-th</td>
 <td>povinný</td>
@@ -182,6 +190,14 @@ Komponenta má základní šablonu a do této šablony se vkládají 4 bloky:
 <td>povinný</td>
 <td>blok, který obsahuje &lt;td>&lt;/td> s vlastní logikou vykreslení</td></tr>
 </table>
+
+<tr><td>cal-table-bottom</td>
+<td>nepovinný</td>
+<td>blok, který se vykresluje před ukončovací značkou tabulky</td></tr>
+
+<tr><td>cal-bottom</td>
+<td>nepovinný</td>
+<td>blok, který se vykresluje na samém konci pod tabulkou kalendáře</td></tr>
 
 V základu jsou tyto bloky již nadefinovány, ale lze vytvořit latte šablonu, která je nahradí, takže
 obsahem buňky může být cokoliv. (Vlastní stylování, lze například zobrazit jen dny v aktuálním měsící a dny z měsíce předchozího a následujícího nezobrazovat apod.)
