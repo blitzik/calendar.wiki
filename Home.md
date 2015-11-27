@@ -218,6 +218,26 @@ protected function createComponentCalendar()
             </ul>
             </li>
 
+            <li><b>months-selection</b> - &lt;td> buňka obsahující měsíce
+            <ul>
+                <li><b>months-list</b> - &lt;ul> seznam, kde každý item obsahuje název jednoho měsíce
+                <ul>
+                    <li><b>current-month</b> - aktuální měsíc je označen touto třídou</li>
+                </ul>
+                </li>
+            </ul>
+            </li>
+
+            <li><b>years-selection</b> - &lt;td> buňka obsahující měsíce
+            <ul>
+                <li><b>years-list</b> - &lt;ul> seznam, kde každý item obsahuje název jednoho měsíce
+                <ul>
+                    <li><b>current-year</b> - aktuální měsíc je označen touto třídou</li>
+                </ul>
+                </li>
+            </ul>
+            </li>
+
             <li><b>currentDay</b> - třída pro aktuální den</li>
             <li><b>prev-month-day</b> - třída pro dny předcházejícího měsíce</li>
             <li><b>next-month-day</b> - třída pro dny následujícího měsíce</li>
@@ -255,6 +275,10 @@ Ve zkratce:
 <tr><td>$monthName</td>
 <td>string</td>
 <td>obsahuje název měsíce, pokud jsou použity překlady, tato proměnná automaticky obsahuje překlad</td></tr>
+
+<tr><td>$months</td>
+<td>array</td>
+<td>obsahuje názvy měsíců, pokud jsou použity překlady, tato proměnná automaticky obsahuje překlady těchto měsíců</td></tr>
 
 </table>
 
