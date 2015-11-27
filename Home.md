@@ -90,6 +90,23 @@ protected function createComponentCalendar()
 <img src="http://alestichava.cz/calendar/calendar-anyday.png" width="150">
 
 
+Lze aktivovat i výběr měsíců a let v kalendáři pro rychlejší výběr data.
+(Lze <a href="calendardemo.alestichava.cz">vidět v demu</a>. Klikněte si v kalendáři nahoře na měsíc nebo rok).
+
+V základu se generují seznamy měsíců a let, nicméně bloky si jde nadefinovat vlastní, takže se měsíce a roky dají generovat jakkoliv včetně změn CSS tříd.
+
+```php
+protected function createComponentCalendar()
+{
+  $cal = new Calendar();
+  
+  $cal->truncateDaysLabelsTo(2);
+  $cal->enableSelections();
+
+  return $cal;
+}
+```
+
 <h3>Překlady</h3>
 
 Pokud budeme potřebovat kalendář česky, začínající pondělím a víme, že další jazyky zatím přidávat nebudeme,
