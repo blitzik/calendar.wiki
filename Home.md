@@ -93,7 +93,7 @@ protected function createComponentCalendar()
 Lze aktivovat i výběr měsíců a let v kalendáři pro rychlejší výběr data.
 (Lze <a href="http://calendardemo.alestichava.cz/">vidět v demu</a>. Klikněte si v kalendáři nahoře na měsíc nebo rok).
 
-V základu se generují seznamy měsíců a let, nicméně bloky si jde nadefinovat vlastní, takže se měsíce a roky dají generovat jakkoliv včetně změn CSS tříd.
+V základu se generují <ul> seznamy měsíců a let, nicméně bloky si jde nadefinovat vlastní, takže se měsíce a roky dají generovat jakkoliv včetně změn CSS tříd.
 
 ```php
 protected function createComponentCalendar()
