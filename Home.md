@@ -189,7 +189,6 @@ Komponenta má základní šablonu a do této šablony se vkládá 8 bloků:
 <tr><td>cal-week-day</td>
 <td>povinný</td>
 <td>blok, který obsahuje &lt;td>&lt;/td> s vlastní logikou vykreslení</td></tr>
-</table>
 
 <tr><td>cal-table-bottom</td>
 <td>nepovinný</td>
@@ -198,6 +197,7 @@ Komponenta má základní šablonu a do této šablony se vkládá 8 bloků:
 <tr><td>cal-bottom</td>
 <td>nepovinný</td>
 <td>blok, který se vykresluje na samém konci pod tabulkou kalendáře</td></tr>
+</table>
 
 V základu jsou tyto bloky již nadefinovány, ale lze vytvořit latte šablonu, která je nahradí, takže
 obsahem buňky může být cokoliv. (Vlastní stylování, lze například zobrazit jen dny v aktuálním měsící a dny z měsíce předchozího a následujícího nezobrazovat apod.)
