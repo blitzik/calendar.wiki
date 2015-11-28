@@ -352,6 +352,10 @@ Proměnná *$cell* je objekt, který má metody:
 <td>metoda vrací den (metoda vrací pokaždé stejný objekt, i když je volána vícekrát)</td>
 </tr>
 
+<tr><td>getNumberOfDaysInMonth()</td>
+<td>int</td>
+<td>metoda vrací počet dní v aktuálně zobrazovaném měsíci</td>
+</tr>
 </table>
 
 
