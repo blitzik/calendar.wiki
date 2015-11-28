@@ -371,6 +371,16 @@ Metoda $cell->**getDay()** vrací objekt dne. Tento objekt obsahuje metody:
 <td>zjistí, zda-li je dnem z aktuálně zobrazovaného měsíce</td>
 </tr>
 
+<tr><td>isFromPreviousMonth()</td>
+<td>bool</td>
+<td>zjistí, zda-li je dnem z předchozího měsíce než je zobrazovaný měsíc</td>
+</tr>
+
+<tr><td>isFromNextMonth()</td>
+<td>bool</td>
+<td>zjistí, zda-li je dnem z následujícího měsíce než je zobrazovaný měsíc</td>
+</tr>
+
 <tr><td>getYear()</td>
 <td>int</td>
 <td>vrací číslo roku (může být z předcházejícího nebo nadcházejícího roku než je aktuálně zobrazovaný rok)</td>
