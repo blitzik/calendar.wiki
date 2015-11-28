@@ -430,7 +430,7 @@ a v této šabloně se zaměříme na blok **cal-week-day**
 ```latte
 {define cal-week-day}
     {var $day = $cell->getDay()}
-    <td n:class="($day->isCurrent()) ? currentDay, ($day->getMonth() < $month) ? prev-month-day, ($day->getMonth() > $month) ? next-month-day">
+    <td n:class="($day->isCurrent()) ? currentDay, $day->isFromPreviousMonth() ? prev-month-day, $day->isFromNextMonth() ? next-month-day">
         
         {* lze tu dělat víceméně cokoliv. Objekt Dne lze rozšířit o vlastní logiku a tu poté zde používat *}
         {if $day->isFromCurrentlyDisplayedMonth()}
