@@ -271,7 +271,7 @@ protected function createComponentCalendar()
             </ul>
             </li>
 
-            <li><b>currentDay</b> - třída pro aktuální den</li>
+            <li><b>current-day</b> - třída pro aktuální den</li>
             <li><b>prev-month-day</b> - třída pro dny předcházejícího měsíce</li>
             <li><b>next-month-day</b> - třída pro dny následujícího měsíce</li>
         </ul>
