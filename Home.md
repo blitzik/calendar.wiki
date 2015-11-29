@@ -2,6 +2,16 @@
 
 Komponenta, která slouží k vykreslení kalendáře. <a href="http://calendardemo.alestichava.cz/">Demo kalendář</a>
 
+Lze vytvořit kalendář, který:
+
+- zobrazí týdny horizontálně nebo vertikálně (stačí vyměnit továrnu v generátoru)
+- lze nastavit, jakým dnem v týdnu má kalendář začínat
+(defaultní je neděle, protože v základu je kalendář anglický, ale lze nastavit jakýkoliv den)
+- pokud Vám nevyhovuje anglická verze kalendáře, komponenta obsahuje podporu pro Českou a Slovenskou lokalizaci v základu
+- Pokud potřebujete pouze jednu lokalizaci, která není součástí komponenty, lze nastavit dny v týdnu a měsíce do NEON souboru a ten připojit
+- pokud má být kalendář vícejazyčný, stačí mu nastavit translátor (např. <a href="https://github.com/Kdyby/Translation">Kdyby\Translation</a>).
+Kalendář obsahuje <a href="https://github.com/blitzik/calendar/tree/master/locales">základní překlady</a> v NEONu pro CZ a SK. Ve stejné stylu lze vytvořit další.
+- je ajaxový, stačí využít <a href="https://addons.nette.org/vojtech-dobes/nette-ajax-js">addonu nette.ajax.js</a>
 <h2>Jak to funguje</h2>
 
 Před samotným vykreslením formuláře je potřeba vygenerovat kalendářová data. Tato data
@@ -19,17 +29,6 @@ na dny (objekt implementující rozhraní <a href="https://github.com/blitzik/ca
 
 Komponenta v základu již obsahuje implementaci generátoru, dvě továrny na buňky (pro vertikální a horizontální kalendář), buňky a 
 nakonec i den.
-
-S tímto základem lze vytvořit kalendář, který:
-
-- zobrazí týdny horizontálně nebo vertikálně (stačí vyměnit továrnu v generátoru)
-- lze nastavit, jakým dnem v týdnu má kalendář začínat
-(defaultní je neděle, protože v základu je kalendář anglický, ale lze nastavit jakýkoliv den)
-- pokud Vám nevyhovuje anglická verze kalendáře, komponenta obsahuje podporu pro Českou a Slovenskou lokalizaci v základu
-- Pokud potřebujete pouze jednu lokalizaci, která není součástí komponenty, lze nastavit dny v týdnu a měsíce do NEON souboru a ten připojit
-- pokud má být kalendář vícejazyčný, stačí mu nastavit translátor (např. <a href="https://github.com/Kdyby/Translation">Kdyby\Translation</a>).
-Kalendář obsahuje <a href="https://github.com/blitzik/calendar/tree/master/locales">základní překlady</a> v NEONu pro CZ a SK. Ve stejné stylu lze vytvořit další.
-- je ajaxový, stačí využít <a href="https://addons.nette.org/vojtech-dobes/nette-ajax-js">addonu nette.ajax.js</a>
 
 <h2>Práce s kalendářem</h2>
 
