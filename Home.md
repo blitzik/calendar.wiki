@@ -23,10 +23,10 @@ nakonec i den.
 S tímto základem lze vytvořit kalendář, který:
 
 - zobrazí týdny horizontálně nebo vertikálně (stačí vyměnit továrnu v generátoru)
-- u továrny lze nastavit, jakým dnem v týdnu má kalendář začínat
+- lze nastavit, jakým dnem v týdnu má kalendář začínat
 (defaultní je neděle, protože v základu je kalendář anglický, ale lze nastavit jakýkoliv den)
-- pokud Vám nevyhovuje anglická verze kalendáře a víte, že budete používat pouze jeden jazyk, 
-lze nastavit pomocí dvou metod do kalendáře dny v týdnu a měsíce (tohle je rozebráno více dále v textu)
+- pokud Vám nevyhovuje anglická verze kalendáře, komponenta obsahuje podporu pro Českou a Slovenskou lokalizaci v základu
+- Pokud potřebujete pouze jednu lokalizaci, která není součástí komponenty, lze nastavit dny v týdnu a měsíce do NEON souboru a ten připojit
 - pokud má být kalendář vícejazyčný, stačí mu nastavit translátor (např. <a href="https://github.com/Kdyby/Translation">Kdyby\Translation</a>).
 Kalendář obsahuje <a href="https://github.com/blitzik/calendar/tree/master/locales">základní překlady</a> v NEONu pro CZ a SK. Ve stejné stylu lze vytvořit další.
 - je ajaxový, stačí využít <a href="https://addons.nette.org/vojtech-dobes/nette-ajax-js">addonu nette.ajax.js</a>
@@ -110,26 +110,15 @@ protected function createComponentCalendar()
 <h3>Překlady</h3>
 
 Pokud budeme potřebovat kalendář česky, začínající pondělím a víme, že další jazyky zatím přidávat nebudeme,
-tak se obejdeme bez translátoru a překlad nastavíme takto
+tak stačí do konstruktoru uvést jazyk.
 
 ```php
 protected function createComponentCalendar()
 {
-  $cal = new Calendar();
+  $cal = new Calendar(Calendar::LANG_CS); // základ obsahuje i slovenskou lokalizaci (Calendar::LANG_SK)
   $cal->setCalendarGenerator(
     new CalendarGenerator(new HorizontalCalendarCellFactory(Calendar::MONDAY))
   );
-
-  // zde pozor na klíče pole, dny v týdnu musí jít v tomto pořadí
-  $cal->setWeekDaysLabels([
-    'Neděle', 'Pondělí', 'Úterý', 'Středa', 'Čtvrtek', 'Pátek', 'Sobota'
-  ]);
-
-  // zde pozor na klíče pole, měsíce musí jít v tomto pořadí
-  $cal->setMonths([
-    'Leden', 'Únor', 'Březen', 'Duben', 'Květen', 'Červen',
-    'Červenec', 'Srpen', 'Září', 'Říjen', 'Listopad', 'Prosinec'
-  ]);
   
   $cal->truncateDaysLabelsTo(2);
 
@@ -138,6 +127,24 @@ protected function createComponentCalendar()
 ```
 
 <img src="http://alestichava.cz/calendar/calendar-cz.png" width="150">
+
+
+Tvoříme-li kalendář například s německou lokalizací, lze vytvořit NEON soubor, který bude mít stejnou strukturu <a href="https://github.com/blitzik/calendar/tree/master/locales">jako NEON soubory v komponentě</a>, kde anglické názvy zachováte a pouze přepíšete hodnoty na německé výrazy.
+Poté tento soubor připojíme do komponenty.
+
+```php
+protected function createComponentCalendar()
+{
+  $cal = new Calendar();
+
+  $cal->setPathToDictionary(__DIR__ . '/path/to/your/file.neon');
+
+  $cal->truncateDaysLabelsTo(2);
+
+  return $cal;
+}
+```
+
 
 Nebo využijeme translátor. Pokud použijete <a href="https://github.com/Kdyby/Translation">Kdyby\Translation</a>, tak
 si ho nastavte podle dokumentace(kterou si určitě projděte), co je u rozšíření a pak pokračujte dále.
@@ -173,9 +180,8 @@ class YourAwesomePresenter extends Nette\Application\UI\Presenter
 }
 ```
 
-Tady se vrátím k onomu překladu pomocí metod *setWeekDaysLabels* a *setMonths*. Pokud si nastavíte překlady těmito metodami, zároveň změníte "klíče" podle kterých se překládá. Pokud používáte translátor, nepoužívejte tyto metody a naopak. (Ledaže byste chtěli změnit klíče podle kterých se překládá v NEON souborech)
 
-V NEON souborech je vždy klíč "anglický název":"přeložený název" např. sunday:neděle; Pokud změníte hodnotu pole v Calendar komponentě (např. $weekDays[0] je sunday), tak bude i překladač hledat překlad podle tohoto nového názvu.
+Pokud si nastavíte vlastní překlad metodou *setPathToDictionary()* a použijete zároveň vlastní translátor, tak se pro překlad použije právě Váš translátor.
 
 
 <h3>Práce s templaty</h3>
