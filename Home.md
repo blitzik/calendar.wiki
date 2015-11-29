@@ -307,18 +307,6 @@ Ve zkratce:
 <td>int</td>
 <td>číslo aktuálně zobrazovaného roku</td></tr>
 
-<tr><td><a href="https://github.com/blitzik/calendar/blob/master/Calendar.php#L30">$calendarControls</a></td>
-<td>array</td>
-<td>pole odpovídající poli v tříde komponenty, mrkněte na obsah toho pole</td></tr>
-
-<tr><td>$monthName</td>
-<td>string</td>
-<td>obsahuje název měsíce, pokud jsou použity překlady, tato proměnná automaticky obsahuje překlad</td></tr>
-
-<tr><td>$months</td>
-<td>array</td>
-<td>obsahuje názvy měsíců, pokud jsou použity překlady, tato proměnná automaticky obsahuje překlady těchto měsíců</td></tr>
-
 </table>
 
 
