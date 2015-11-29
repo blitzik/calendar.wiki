@@ -196,22 +196,6 @@ Komponenta má základní šablonu a do této šablony se vkládá 8 bloků:
 <tr><td>cal-table-top</td>
 <td>nepovinný</td>
 <td>blok, který se vykresluje hned za otevírací značkou &lt;table class="calendar"></td></tr>
-</table>
-
-Pokud komponentě nastavíte výběr měsíců a let, pak jsou tyto bloky povinné
-<table>
-<tr><th>název bloku</th><th>popis</th></tr>
-
-<tr><td>cal-month-selection</td>
-<td>blok, do kterého se generuje seznam měsíců pro výběr</td></tr>
-
-<tr><td>cal-year-selection</td>
-<td>blok, do kterého se generuje seznam let pro výběr</td></tr>
-</table>
-
-
-<table>
-<tr><th>název bloku</th><th>typ</th><th>popis</th></tr>
 
 <tr><td>cal-th</td>
 <td>povinný</td>
@@ -228,6 +212,18 @@ Pokud komponentě nastavíte výběr měsíců a let, pak jsou tyto bloky povinn
 <tr><td>cal-bottom</td>
 <td>nepovinný</td>
 <td>blok, který se vykresluje na samém konci pod tabulkou kalendáře</td></tr>
+</table>
+
+
+Pokud komponentě nastavíte výběr měsíců a let, pak jsou tyto bloky povinné
+<table>
+<tr><th>název bloku</th><th>popis</th></tr>
+
+<tr><td>cal-month-selection</td>
+<td>blok, do kterého se generuje seznam měsíců pro výběr</td></tr>
+
+<tr><td>cal-year-selection</td>
+<td>blok, do kterého se generuje seznam let pro výběr</td></tr>
 </table>
 
 V základu jsou tyto bloky již nadefinovány, ale lze vytvořit latte šablonu, která je nahradí, takže
