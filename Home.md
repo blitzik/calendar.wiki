@@ -12,6 +12,7 @@ Lze vytvořit kalendář, který:
 - pokud má být kalendář vícejazyčný, stačí mu nastavit translátor (např. <a href="https://github.com/Kdyby/Translation">Kdyby\Translation</a>).
 Kalendář obsahuje <a href="https://github.com/blitzik/calendar/tree/master/locales">základní překlady</a> v NEONu pro CZ a SK. Ve stejné stylu lze vytvořit další.
 - je ajaxový, stačí využít <a href="https://addons.nette.org/vojtech-dobes/nette-ajax-js">addonu nette.ajax.js</a>
+
 <h2>Jak to funguje</h2>
 
 Před samotným vykreslením formuláře je potřeba vygenerovat kalendářová data. Tato data
