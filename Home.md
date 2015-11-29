@@ -293,8 +293,6 @@ Tím, že můžete vyměnit šablonu s bloky, si můžete nadefinovat vlastní C
 
 Na proměnné mrkněte do render metody komponenty a na použití si projděte šablony. Těch proměnných je málo a šablony jsou velice jednnoduché, takže by s pochopením neměl být problém.
 
-Ve zkratce:
-
 <table>
 
 <tr><th>proměnná</th><th>typ</th><th>popis</th></tr>
