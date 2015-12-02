@@ -10,23 +10,23 @@ Lze vytvořit kalendář, který:
 - pokud Vám nevyhovuje anglická verze kalendáře, komponenta obsahuje podporu pro Českou a Slovenskou lokalizaci v základu
 - Pokud potřebujete pouze jednu lokalizaci, která není součástí komponenty, lze nastavit dny v týdnu a měsíce do NEON souboru a ten připojit
 - pokud má být kalendář vícejazyčný, stačí mu nastavit translátor (např. <a href="https://github.com/Kdyby/Translation">Kdyby\Translation</a>).
-Kalendář obsahuje <a href="https://github.com/blitzik/calendar/tree/master/locales">základní překlady</a> v NEONu pro CZ a SK. Ve stejné stylu lze vytvořit další.
+Kalendář obsahuje <a href="https://github.com/blitzik/calendar/tree/master/src/Locales">základní překlady</a> v NEONu pro CZ a SK. Ve stejné stylu lze vytvořit další.
 - je ajaxový, stačí využít <a href="https://addons.nette.org/vojtech-dobes/nette-ajax-js">addonu nette.ajax.js</a>
 
 <h2>Jak to funguje</h2>
 
 Před samotným vykreslením formuláře je potřeba vygenerovat kalendářová data. Tato data
 jsou pouhé buňky (objekty implementující rozhraní 
-<a href="https://github.com/blitzik/calendar/tree/master/entities">blitzik\Calendar\ICell</a>), které budou 
+<a href="https://github.com/blitzik/calendar/blob/master/src/Entities/ICell.php">blitzik\Calendar\ICell</a>), které budou 
 poté vykreslovány do tabulky v šabloně.
 Aby generátor (objekt implementující 
-<a href="https://github.com/blitzik/calendar/tree/master/calendar%20generator">blitzik\Calendar\ICalendarGenerator</a>) fungoval 
+<a href="https://github.com/blitzik/calendar/blob/master/src/Generator/ICalendarGenerator.php">blitzik\Calendar\ICalendarGenerator</a>) fungoval 
 a měl podle čeho generovat tyto buňky, je potřeba mu předat
 továrnu (objekt implementující 
-rozhraní <a href="https://github.com/blitzik/calendar/tree/master/calendar%20generator/cell%20factories">blitzik\Calendar\ICellFactory</a>)
+rozhraní <a href="https://github.com/blitzik/calendar/blob/master/src/Generator/Factories/ICellFactory.php">blitzik\Calendar\ICellFactory</a>)
 na tvoření těchto buněk.
 Tyto buňky zároveň slouží jako továrny 
-na dny (objekt implementující rozhraní <a href="https://github.com/blitzik/calendar/tree/master/entities">blitzik\Calendar\IDay</a>).
+na dny (objekt implementující rozhraní <a href="https://github.com/blitzik/calendar/blob/master/src/Entities/IDay.php">blitzik\Calendar\IDay</a>).
 
 Komponenta v základu již obsahuje implementaci generátoru, dvě továrny na buňky (pro vertikální a horizontální kalendář), buňky a 
 nakonec i den.
@@ -129,7 +129,7 @@ protected function createComponentCalendar()
 <img src="http://alestichava.cz/calendar/calendar-cz.png" width="150">
 
 
-Tvoříme-li kalendář například s německou lokalizací, lze vytvořit NEON soubor, který bude mít stejnou strukturu <a href="https://github.com/blitzik/calendar/tree/master/locales">jako NEON soubory v komponentě</a>, kde anglické názvy zachováte a pouze přepíšete hodnoty na německé výrazy.
+Tvoříme-li kalendář například s německou lokalizací, lze vytvořit NEON soubor, který bude mít stejnou strukturu <a href="https://github.com/blitzik/calendar/tree/master/src/Locales">jako NEON soubory v komponentě</a>, kde anglické názvy zachováte a pouze přepíšete hodnoty na německé výrazy.
 Poté tento soubor připojíme do komponenty.
 
 ```php
@@ -394,7 +394,7 @@ Metoda $cell->**getDay()** vrací objekt dne. Tento objekt obsahuje metody:
 V základu jsou kromě dní aktuálně zobrazovaného měsíce zobrazeny i dny z předcházejícího a nadcházejícího měsíce.
 Pokud chceme, aby kalendář zobrazoval pouze dny aktuálně zobrazovaného měsíce, dosáhneme toho následovně:
 
-Zkopírujte si někam soubor <a href="https://github.com/blitzik/calendar/blob/master/calendarBlocks.latte">calendarBlocks.latte</a> a třeba ho i přejmenujte.
+Zkopírujte si někam soubor <a href="https://github.com/blitzik/calendar/blob/master/src/calendarBlocks.latte">calendarBlocks.latte</a> a třeba ho i přejmenujte.
 
 Tento soubor připojíme do komponenty
 ```php
