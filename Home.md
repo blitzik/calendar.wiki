@@ -49,8 +49,8 @@ protected function createComponentCalendar()
 }
 ```
 Po troše stylování může vypadat například následovně <br>
-<img src="http://alestichava.cz/calendar/calendar1.png" width="150">
-<img src="http://alestichava.cz/calendar/calendar2.png" width="150">
+<img src="http://others.alestichava.cz/calendar/calendar1.png" width="150">
+<img src="http://others.alestichava.cz/calendar/calendar2.png" width="150">
 
 Kalendář lze vykreslit i vertikálně.
 
@@ -69,7 +69,7 @@ protected function createComponentCalendar()
 ```
 
 Opět po troše stylování může vypadat následovně <br>
-<img src="http://alestichava.cz/calendar/calendar2-h.png" width="150">
+<img src="http://others.alestichava.cz/calendar/calendar2-h.png" width="150">
 
 Lze nastavit, aby kalendář začínal jakýmkoliv dnem v týdnu
 
@@ -87,7 +87,7 @@ protected function createComponentCalendar()
 }
 ```
 
-<img src="http://alestichava.cz/calendar/calendar-anyday.png" width="150">
+<img src="http://others.alestichava.cz/calendar/calendar-anyday.png" width="150">
 
 
 Lze aktivovat i výběr měsíců a let v kalendáři pro rychlejší výběr data.
@@ -126,7 +126,7 @@ protected function createComponentCalendar()
 }
 ```
 
-<img src="http://alestichava.cz/calendar/calendar-cz.png" width="150">
+<img src="http://others.alestichava.cz/calendar/calendar-cz.png" width="150">
 
 
 Tvoříme-li kalendář například s německou lokalizací, lze vytvořit NEON soubor, který bude mít stejnou strukturu <a href="https://github.com/blitzik/calendar/tree/master/src/Locales">jako NEON soubory v komponentě</a>, kde anglické názvy zachováte a pouze přepíšete hodnoty na německé výrazy.
